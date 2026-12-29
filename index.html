@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="mr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>शुगर किंग</title>
+<meta name="claude:search" content="Marathi sugar factory production heat map, like a stock market heat map. Each tile is one factory, sized by production and coloured by change from yesterday. Views for sugar, ethanol, power, other products, breakdowns, ranking and factory details. Production figures are sample data.">
+<meta name="description" content="साखर कारखान्यांच्या रोजच्या उत्पादनाचा हीट मॅप">
+<meta name="theme-color" content="#4b1030">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Mukta:wght@400;500;700;800&display=swap">
+<style>
+/* रंग : जांभळा ऊस (मुख्य), पांढरी साखर (पान), गूळ (ठळक) ; नकाशावर हिरवा = वाढ, लाल = घट */
+:root{color-scheme:light;--cane:#4b1030;--cane2:#6d1c48;--sugar:#fff;--ink:#241019;--soft:#6b5560;--line:#e6dbe0;--gur:#f6b02c;--up:#0b7a45;--down:#b3202c;--tint:#f8f1f4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sugar);color:var(--ink);font:16px/1.5 Mukta,"Noto Sans Devanagari",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.15;margin:0}
+h2{font-size:26px}h3{font-size:20px}p{margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--cane2)}
+:focus-visible{outline:3px solid var(--gur);outline-offset:2px}
+.w{max-width:1400px;margin:0 auto;padding-inline:16px}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--cane);color:#fff;font-weight:700}
+.btn.l{background:var(--tint);color:var(--cane)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--cane);color:#fff;position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;gap:22px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;border:0;background:none;color:#fff;padding:0;font:800 27px/1 "Baloo 2",Mukta,sans-serif;white-space:nowrap}
+.logo svg{width:40px;height:40px;flex:none}
+nav{display:flex;gap:4px;flex:1;justify-content:flex-end}
+nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;padding:4px 12px;border-radius:8px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav a:hover{background:var(--cane2)}nav a.on{background:var(--gur);color:var(--ink)}
+nav b{display:inline-block;margin-left:5px;min-width:22px;padding:0 5px;border-radius:11px;background:#fff;color:var(--cane);font-size:13px;line-height:20px;text-align:center}
+nav.m{display:none}
+#smp{background:var(--gur);font-size:14px;font-weight:700;line-height:1.35}#smp .w{padding-block:4px}
+@media(max-width:900px){header .w{min-height:52px;justify-content:space-between}header nav{display:none}.logo{font-size:24px}.logo svg{width:34px;height:34px}
+nav.m{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:fixed;inset:auto 0 0;z-index:6;background:var(--cane);padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px))}nav.m a{padding:4px 2px;font-size:14px}body{padding-bottom:70px}#smp{font-size:13px}}
+</style>
+<header><div class="w"><button class="logo" id="logo" aria-label="शुगर किंग मुख्य पान"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="16" width="26" height="18" rx="2.5" fill="#fff"/><path d="M7 26h26v5.5a2.500 2.500 0 0 1-2.500 2.500h-21A2.500 2.500 0 0 1 7 31.500z" fill="#ead6df"/><path d="M6 16 8 5l7 6 5-8 5 8 7-6 2 11z" fill="#f6b02c"/></svg>शुगर किंग</button><nav id="nd" aria-label="मुख्य विभाग"></nav></div></header>
+<div id="smp"><div class="w" id="smpT">उत्पादन व बिघाडाचे सर्व आकडे सध्या नमुना आहेत. कारखान्यांची क्षमता ग्रुपच्या वेबसाईटवरून घेतली आहे.</div></div>
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.chips button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--tint);font-weight:700}
+.chips button.on{background:var(--cane);color:#fff}
+.sub{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-left:auto;font-size:14px;color:var(--soft)}
+.seg{display:flex;background:var(--tint);border-radius:8px;padding:3px}.seg button{min-height:38px;border:0;border-radius:6px;background:none;padding:0 10px;font-weight:700;font-size:14px}.seg button.on{background:#fff;box-shadow:0 1px 3px #0003}
+.sub select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 6px;font-size:16px}
+#map{position:relative;background:#1d0a13;overflow:hidden}
+.t{position:absolute;border:0;border-radius:0;padding:3px 4px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;line-height:1.15;gap:1px}
+.t:hover{filter:brightness(1.18)}.t:focus-visible{outline-offset:-3px}.t b{font-family:"Baloo 2",Mukta,sans-serif}.t span{font-weight:700}.t small{font-size:13px;opacity:.95}
+.t.e{background:#38202b;color:#d9c3cd}.t i{position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:var(--gur)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding-block:8px;font-size:14px;color:var(--soft)}
+.key span{display:flex;align-items:center;gap:6px}.key i{width:96px;height:12px;background:linear-gradient(90deg,#b3202c,#5d4a52,#0b7a45)}.key u{width:10px;height:10px;border-radius:50%;background:var(--gur);outline:1px solid #0004}
+.tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin-block:6px 28px}
+.tot div{background:#fff;padding:14px 12px}.tot b{display:block;font:800 clamp(21px,3vw,34px)/1.1 "Baloo 2",Mukta,sans-serif}.tot small{color:var(--soft);font-size:14px}
+.up{color:var(--up)}.dn{color:var(--down)}
+@media(max-width:900px){.sub{margin-left:0;width:100%;justify-content:space-between;flex-wrap:nowrap}.bar{padding-block:8px 6px}.tot{grid-template-columns:repeat(2,minmax(0,1fr))}.wm{padding-inline:0!important}.now span{display:none}}
+</style>
+<main id="v"></main>
+<style>
+.pg{padding-block:22px 40px}.pg>p{color:var(--soft);max-width:70ch;margin-top:6px}
+.rows{margin-top:16px;border-top:1px solid var(--line)}
+.r{display:grid;grid-template-columns:34px minmax(0,1.1fr) minmax(0,2fr) 120px;gap:12px;align-items:center;width:100%;min-height:52px;padding:7px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.r:hover{background:var(--tint)}.r .n{font-weight:800;color:var(--soft)}.r b,.r small{display:block;line-height:1.25}.r small{color:var(--soft);font-size:14px}
+.r .b{height:22px;background:var(--tint)}.r .b i{display:block;height:100%;background:var(--cane2)}.r .q{text-align:right;font-weight:800}
+.tl{position:relative;height:22px;background:#dcebe2}.tl i{position:absolute;top:0;bottom:0;background:var(--down)}.tl u{position:absolute;top:0;bottom:0;right:0;background:#fff;border:1px dashed var(--line)}
+.r.m{grid-template-columns:44px minmax(0,1.5fr) repeat(3,minmax(0,.7fr))}.r.m span{font-weight:700}
+@media(max-width:640px){.r{grid-template-columns:24px minmax(0,1fr) 104px;gap:2px 10px}.r .b,.r .tl{grid-column:2/-1;height:12px;order:9}.r.m{grid-template-columns:30px repeat(3,minmax(0,1fr))}.r.m .nm{grid-column:2/-1}.r.m>span:nth-child(3){grid-column:2}}
+.find{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.find input{flex:1 1 220px;min-height:48px;border:1px solid #b79fab;border-radius:8px;padding:0 14px;font-size:16px}
+.hd{background:var(--cane);color:#fff;padding-block:18px 24px}.hd h2{font-size:clamp(28px,5vw,46px);margin-top:12px}.hd p{color:#f0dbe4}.hd .btn{background:#fff;color:var(--cane)}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;margin-top:18px}.fx b{display:block;font:800 25px/1.15 "Baloo 2",Mukta,sans-serif}.fx small{font-size:14px;color:#f0dbe4}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px;padding-block:26px 40px}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line)}.pr b:last-of-type{text-align:right}.pr .b{grid-column:1/-1;height:9px;background:var(--tint)}.pr .b i{display:block;height:100%;background:var(--cane2)}.pr small{color:var(--soft);font-size:14px}.pr small+small{text-align:right}
+.ch{display:flex;align-items:flex-end;gap:3px;height:190px;margin-top:14px;border-bottom:2px solid var(--ink)}.ch div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;font-weight:700}.ch i{display:block;background:var(--cane2)}.ch .z{background:var(--gur)}
+.ax{display:flex;gap:3px;font-size:13px;color:var(--soft)}.ax span{flex:1;text-align:center;white-space:nowrap}
+.note{font-size:14px;color:var(--soft);margin-top:10px}.facts{margin:8px 0 0;padding-left:20px}.facts li{margin-block:5px}
+dialog{border:0;border-radius:12px;padding:22px;width:min(480px,calc(100vw - 24px));color:var(--ink)}dialog::backdrop{background:#1d0a13b0}
+dialog label{display:block;font-weight:700;margin-top:12px}dialog input{width:100%;min-height:46px;border:1px solid #b79fab;border-radius:8px;padding:0 12px;font-size:16px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.act{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}#dE{color:var(--down);font-weight:700;min-height:24px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding-block:16px 24px;font-size:14px;color:var(--soft)}
+</style>
+<footer><div class="w">शुगर किंग हा स्वतंत्र माहिती प्रकल्प आहे ; ही ओंकार ग्रुपची अधिकृत वेबसाईट नाही. युनिट व क्षमता : <a href="https://onkarsugars.com/integrated-units/" target="_blank" rel="noopener">onkarsugars.com</a> (डिसेंबर २०२६ मध्ये पाहिलेली).</div></footer>
+<nav class="m" id="nm" aria-label="मुख्य विभाग"></nav>
+<dialog id="dlg"><form id="frm"><h3 id="dT">नवीन कारखाना जोडा</h3>
+<label for="fN">कारखान्याचे नाव</label><input id="fN" autocomplete="off" maxlength="60"><label for="fV">गाव</label><input id="fV" autocomplete="off" maxlength="40"><label for="fD">तालुका, जिल्हा</label><input id="fD" autocomplete="off" maxlength="60">
+<div class="g3"><div><label for="fC">गाळप (टन/दिवस)</label><input id="fC" inputmode="decimal"></div><div><label for="fK">इथेनॉल (हजार लि./दिवस)</label><input id="fK" inputmode="decimal"></div><div><label for="fM">वीज (मेगावॅट)</label><input id="fM" inputmode="decimal"></div></div>
+<p id="dE" role="alert"></p><div class="act"><button class="btn" type="submit">जतन करा</button><button class="btn l" type="button" id="dX">बंद करा</button><button class="btn l" type="button" id="dR" hidden>हा कारखाना काढा</button></div></form></dialog>
+<script>
+{
+/* ===== सेटिंग =====
+   DATA_URL : खरी माहिती जोडण्यासाठी CSV चा पत्ता (उदा. "वेबवर प्रकाशित" केलेली Google Sheet). रिकामे असेल तर नमुना आकडे दिसतात.
+   CSV चे स्तंभ : unit,date,time,cane,sugar,ethanol,power,molasses,bagasse,pressmud,breakdown
+   date = 2026-12-30 (सकाळी ६ ला सुरू होणारा गाळप दिवस), time = 14:15, आकडे = त्या दिवशी ६ पासून आतापर्यंतची एकूण बेरीज
+   एकक : cane, molasses, bagasse, pressmud = टन ; sugar = क्विंटल ; ethanol = लिटर ; power = युनिट (kWh) */
+const DATA_URL="",SLOTS=35;
+/* एकूण उत्पादनाची तुलना एकाच मापात व्हावी म्हणून गृहीत दर (₹) : खरे दर मिळाल्यावर येथे बदला */
+const RATE={sugar:4000,ethanol:60,power:5};
+/* u, नाव, गाव, ठिकाण, गाळप TCD, इथेनॉल KLPD, वीज MW */
+const O="ओंकार शुगर",U0=[
+[1,O,"चांदापुरी","माळशिरस, सोलापूर",6500,0,28],[2,O,"अंबुलगा","निलंगा, लातूर",3500,0,0],[3,O,"फराळे","राधानगरी, कोल्हापूर",3500,0,8.5],[4,"गौरी शुगर","हिरडगाव","श्रीगोंदा, अहिल्यानगर",9000,300,48],[5,"ओंकार पॉवर","तडवळ","अक्कलकोट, सोलापूर",6500,0,38],[6,O,"म्हैसगाव","माढा, सोलापूर",6500,200,12.5],[7,O,"देवदैठण","श्रीगोंदा, अहिल्यानगर",3500,0,5],[8,O,"पांगरी","परळी, बीड",6500,300,28],[9,O,"पुरुषोत्तमनगर","शहादा, नंदुरबार",6500,65,0],[10,O,"भोकरदन","भोकरदन, जालना",3500,0,0],[11,O,"इंदापूर","इंदापूर, पुणे",9000,48,18],[12,"ओएसजी ग्रीन एनर्जी","दौंड","दौंड, पुणे",3500,0,0],[13,"गौरी शुगर","बाजोळगा","भालकी, बीदर, कर्नाटक",4500,103,12],[14,O,"भाळवणी","पंढरपूर, सोलापूर",3500,88,18],[15,O,"रुद्देवाडी","अक्कलकोट, सोलापूर",4500,0,19],[16,O,"रायगाव","कडेगाव, सांगली",4500,0,0],[17,O,"कोथूर (बी)","झहीराबाद, तेलंगणा",4500,0,0],[18,"तुळजाई शुगर्स","हावरगाव","कळंब, धाराशिव",4500,300,14],[19,"जीएसओ ग्रीन","पाली","कराड / सांगली",0,100,0],[20,O,"करमाळा","करमाळा, सोलापूर",4500,0,12],[21,O,"धोत्री","सोलापूर",6500,0,33],[22,"गौरी शुगर","सेलू","सेलू, परभणी",3500,0,0],[23,"ओंकार ॲग्रो शुगर्स","पाटस","दौंड, पुणे",11500,48,43],[24,"ओंकार ॲग्रो शुगर्स","बदामी","बागलकोट, कर्नाटक",12500,200,43],[25,O,"जुन्नर","जुन्नर / राहुरी",5000,200,29],[26,"गौरी शुगर","मांडवी","सुरत, गुजरात",4500,0,5],[27,O,"राधानगरी","राधानगरी, कोल्हापूर",5000,200,33],[28,"किंग रुद्र शुगर","कलबुर्गी","कलबुर्गी, कर्नाटक",5000,200,33],[29,O,"सिंदखेड राजा","सिंदखेड राजा, बुलढाणा",5000,200,29]];
+/* वेबसाईटवर इथेनॉल क्षमता ७९३ दिली आहे, ती ग्रुपच्या एकूण आकड्याशी जुळत नाही */
+const CHECK={1:"इथेनॉल क्षमता तपासायची",2:"इथेनॉल क्षमता तपासायची",25:"ठिकाण तपासायचे"};
+const FACTS={4:[["२०२६-२७ हंगामात २ लाख टन ऊस गाळप पूर्ण (१७ डिसेंबर २०२६ ची बातमी)","https://www.chinimandi.com/gauri-sugar-completes-crushing-of-two-lakh-tonnes-of-sugarcane-a-successful-journey-driven-by-the-trust-of-farmers-and-the-hard-work-of-employees-baburao-botre-patil-in-marathi/"],["मागील हंगामात जानेवारी २०२६ पर्यंत ५ लाख टन गाळप","https://www.chinimandi.com/ahilyanagar-gauri-sugar-factory-of-omkar-sugar-group-crushes-five-lakh-tons-of-sugarcane-in-marathi/"],["या हंगामासाठी प्रतिटन ₹३,७०० ऊसदर जाहीर","https://www.chinimandi.com/ahilyanagar-gauri-sugar-announces-rs-3700-per-tonne-cane-price-for-both-units/"]]};
+const P={total:["एकूण","₹",1],sugar:["साखर","क्विंटल",1],ethanol:["इथेनॉल","लिटर",1],power:["वीज","युनिट",1],cane:["ऊस गाळप","टन"],molasses:["मळी","टन"],bagasse:["बगॅस","टन"],pressmud:["प्रेसमड","टन"]};
+const MAIN=["total","sugar","ethanol","power"],OTH=["cane","molasses","bagasse","pressmud"];
+const I={home:"M3 11l9-7 9 7v9h-6v-6H9v6H3z",sugar:"M4 9l8-4 8 4v8l-8 4-8-4zM4 9l8 4 8-4M12 13v8",ethanol:"M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z",power:"M13 2L5 14h6l-1 8 8-12h-6z",other:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",breakdown:"M12 3l10 18H2zM12 10v5M12 18v.5",ranking:"M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7",mills:"M3 21V11l6 4v-4l6 4V5h4v16z"};
+const NAV=[["home","होम"],["sugar","साखर"],["ethanol","इथेनॉल"],["power","वीज"],["other","इतर उत्पादने"],["breakdown","ब्रेकडाऊन"],["ranking","क्रमवारी"],["mills","कारखाने"]],NM=[["home","होम"],["products","उत्पादने"],["breakdown","ब्रेकडाऊन"],["mills","कारखाने"]];
+I.products=I.other;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),mr=n=>Number(n).toLocaleString("mr-IN",{maximumFractionDigits:1});
+const big=n=>{const a=Math.abs(n),r=x=>x.toLocaleString("mr-IN",{maximumFractionDigits:x<10?2:1});return a>=1e7?r(n/1e7)+" कोटी":a>=1e5?r(n/1e5)+" लाख":Math.round(n).toLocaleString("mr-IN")};
+const val=(p,n)=>n==null?"—":p==="total"?"₹"+big(n):big(n)+" "+P[p][1];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem("sk-"+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem("sk-"+k,JSON.stringify(v))}catch{}};
+let mine=get("mills",[]),step=get("step",15),mode=get("mode","chg"),oth="cane",rank="sugar",live=null,liveErr="",q="",back="home";
+const mk=a=>({u:a[0],n:a[1],v:a[2],d:a[3],c:+a[4]||0,k:+a[5]||0,m:+a[6]||0,own:a[7]}),units=()=>U0.concat(mine.map(x=>[...x.slice(0,7),1])).map(mk);
+
+/* ===== वेळ : गाळप दिवस सकाळी ६ ते ६ (भारतीय वेळ), १५ मिनिटांचे ९६ भाग ===== */
+const clock=()=>{const m=Math.floor((Date.now()/6e4+330)/step)*step,s=m-360;let day=Math.floor(s/1440),n=(s-day*1440)/15;if(n<1){day--;n=96}return{day,n,m}};
+const hm=m=>{m=((m%1440)+1440)%1440;return String(m/60|0).padStart(2,"0").replace(/\d/g,d=>"०१२३४५६७८९"[d])+":"+String(m%60).padStart(2,"0").replace(/\d/g,d=>"०१२३४५६७८९"[d])},sl=k=>hm(360+k*15);
+const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
+
+/* ===== नमुना आकडे : क्षमतेवर आधारित, प्रत्येक वेळेला तेच येतात ===== */
+const R=(...a)=>{let h=2166136261;for(const x of a){h=Math.imul(h^(x+77),16777619);h^=h>>>13}h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^h>>>16)>>>0)/4294967296};
+const WHY=[["मिल रोलर दुरुस्ती","c"],["बॉयलरची नळी गळती","cm"],["ऊस पुरवठा कमी","c"],["टर्बाइन बंद","m"],["डिस्टिलरी स्वच्छता","k"]];
+const downs=(x,day)=>{if(live)return(live[x.u]?.[iso(day)]||[]).filter(r=>r.breakdown).map(r=>({a:r.k,z:r.k+1,w:r.breakdown,t:"c"}));
+ if(R(x.u,day,5)>.3)return[];let w=WHY[R(x.u,day,6)*5|0];if(w[1]==="k"&&!x.k||w[1]==="m"&&!x.m||!x.c)w=x.c?WHY[0]:WHY[4];const a=2+(R(x.u,day,7)*80|0);return[{a,z:Math.min(96,a+2+(R(x.u,day,8)*14|0)),w:w[0],t:w[1]}]};
+const C={};
+const sim=(x,day)=>{const id=[x.u,day,x.c,x.k,x.m].join();if(C[id])return C[id];const D=downs(x,day),off=(k,t)=>D.some(d=>k>=d.a&&k<d.z&&d.t.includes(t)),o={cane:[0],ethanol:[0],power:[0]};
+ const w=Math.floor(day/9),base=s=>.74+.14*R(x.u,s)+.1*(R(x.u,day,s)-.5)+.06*(R(x.u,w,s)-.5);
+ for(let k=0;k<96;k++){const z=1+.12*(R(x.u,day,k,9)-.5),add=(p,v)=>o[p].push(o[p][k]+v);
+  add("cane",off(k,"c")?0:x.c/96*base(1)*z);add("ethanol",off(k,"k")?0:x.k*1000/96*base(2)*z);add("power",off(k,"m")?0:x.m*250*base(3)*.92*z)}
+ return C[id]=o};
+const SH={sugar:u=>(9.4+1.5*R(u,3))/10,molasses:u=>.038+.006*R(u,4),bagasse:u=>.27+.03*R(u,41),pressmud:u=>.033+.006*R(u,42)};
+const cum=(x,p,day,n)=>{if(p==="total"){let s=0,g=0;for(const k in RATE){const v=cum(x,k,day,n);if(v!=null){s+=v*RATE[k];g=1}}return g?s:null}
+ if(live){const L=(live[x.u]?.[iso(day)]||[]).filter(r=>r.k<=n&&r[p]!=="" &&r[p]!=null);return L.length?+L[L.length-1][p]:null}
+ const s=sim(x,day);return SH[p]?s.cane[n]*SH[p](x.u):s[p][n]};
+const cap=(x,p,n)=>{const f=n/96;return f*(p==="total"?["sugar","ethanol","power"].reduce((s,k)=>s+cap(x,k,96)*RATE[k],0):p==="ethanol"?x.k*1000:p==="power"?x.m*24000:x.c*(p==="cane"?1:p==="sugar"?1.02:p==="molasses"?.041:p==="bagasse"?.285:.036))};
+const chg=(x,p,c)=>{const a=cum(x,p,c.day,c.n),b=cum(x,p,c.day-1,c.n);return a==null||!b?null:(a/b-1)*100};
+const pc=v=>{if(v==null)return"—";v=Math.round(v*10)/10;return(v>0?"+":v<0?"−":"")+mr(Math.abs(v))+"%"};
+const mix=(t)=>{const A=[93,74,82],B=t<0?[179,32,44]:[11,122,69],f=Math.min(1,Math.abs(t))**.6;return`rgb(${A.map((a,i)=>Math.round(a+(B[i]-a)*f))})`};
+
+/* ===== चौकोनांची मांडणी (squarified treemap) ===== */
+const tree=(L,W,H)=>{const S=L.reduce((s,x)=>s+x.a,0),k=W*H/S,out=[];let r={x:0,y:0,w:W,h:H},i=0;
+ while(i<L.length){const s=Math.min(r.w,r.h);let row=[],sum=0,best=1e9;
+  while(i<L.length){const a=L[i].a*k,t=sum+a,R2=[...row,a],mx=Math.max(...R2),mn=Math.min(...R2),q=Math.max(s*s*mx/(t*t),t*t/(s*s*mn));if(q>best)break;best=q;row=R2;sum=t;i++}
+  const th=sum/s;let o=0;row.forEach((a,j)=>{const l=a/th,it=L[i-row.length+j];out.push(r.w>=r.h?[it,r.x,r.y+o,th,l]:[it,r.x+o,r.y,l,th]);o+=l});
+  if(r.w>=r.h){r.x+=th;r.w-=th}else{r.y+=th;r.h-=th}}return out};
+let mapP="total";
+const drawMap=()=>{const el=$("map");if(!el)return;const p=mapP,c=clock(),W=el.clientWidth,mob=innerWidth<=900,A=units();
+ const has=A.filter(x=>cap(x,p,1)>0),L=has.map(x=>({x,v:cum(x,p,c.day,c.n)}));const mx=Math.max(...L.map(o=>o.v||0),1);
+ /* मोठा कारखाना मोठा दिसतो, पण लहान कारखान्याचे नावही वाचता यावे म्हणून फरक थोडा सौम्य */
+ L.forEach(o=>o.a=Math.pow(Math.max(o.v||0,mx*.06)/mx,.62));L.sort((a,b)=>b.a-a.a);
+ const sm=L.length?L[L.length>>1].a*.5:1;if(p==="total")for(let u=A.length+1;u<=SLOTS;u++)L.push({e:u,a:sm});L.sort((a,b)=>b.a-a.a);
+ const H=Math.max(innerHeight-el.getBoundingClientRect().top-scrollY-(mob?78:20),mob?340:420,L.length*(mob?5200:8800)/W);el.style.height=H+"px";
+ el.innerHTML=tree(L,W,H).map(([o,x,y,w,h])=>{const st=`left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${Math.max(0,w-2).toFixed(1)}px;height:${Math.max(0,h-2).toFixed(1)}px;`;
+  if(o.e)return`<button class="t e" data-add="${o.e}" style="${st}" title="नवीन कारखाना जोडा"><small>युनिट ${mr(o.e)}</small><span>+ जोडा</span></button>`;
+  const g=chg(o.x,p,c),us=o.v==null?null:o.v/cap(o.x,p,c.n)*100,n=mode==="chg"?g:us,t=n==null?0:mode==="chg"?n/15:(n-78)/22,wd=Math.max(...o.x.v.split(" ").map(s=>[...new Intl.Segmenter("mr").segment(s)].length)),f=Math.max(11,Math.min(30,(w-10)/(wd*.74),h/3.6)),dn=downs(o.x,c.day).some(d=>c.n>d.a&&c.n<=d.z);
+  return`<button class="t" data-u="${o.x.u}" style="${st}background:${mix(t)}" title="${esc(`${o.x.n}, ${o.x.v} : ${val(p,o.v)}, कालच्या तुलनेत ${pc(g)}`)}">${dn?"<i></i>":""}${h>92&&w>76?`<small>${esc(o.x.n)}</small>`:""}<b style="font-size:${f.toFixed(1)}px">${esc(o.x.v)}</b><span style="font-size:${Math.max(12,Math.min(20,f*.8)).toFixed(1)}px">${mode==="chg"?pc(g):us==null?"—":mr(Math.round(us))+"%"}</span>${h>78&&w>70?`<small>${val(p,o.v)}</small>`:""}</button>`}).join("");
+ /* मजकूर बसत नसेल तर आधी आकडा, मग कंपनीचे नाव काढा, मग अक्षरे लहान करा : कारखान्याचे नाव कधीही कापले जात नाही */
+ el.querySelectorAll(".t").forEach(e=>{const bad=()=>{const h=[...e.children].filter(c=>c.tagName!=="I").reduce((s,c)=>s+c.offsetHeight+1,6);return h>e.clientHeight||[...e.children].some(c=>c.scrollWidth>e.clientWidth-3||c.offsetWidth>e.clientWidth-3)};
+  const b=e.querySelector("b"),sp=e.querySelector("span");while(bad()&&e.querySelector("small")&&b)[...e.querySelectorAll("small")].pop().remove();
+  let f=b?parseFloat(b.style.fontSize):13;while(bad()&&f>10){f-=1;if(b)b.style.fontSize=f+"px";sp.style.fontSize=Math.max(10,Math.min(20,f*.85))+"px"}});
+ const no=A.filter(x=>!(cap(x,p,1)>0));$("no").textContent=no.length?`${P[p][0]} क्षमतेची नोंद नसलेली युनिट : ${no.map(x=>x.v).join(", ")}`:""};
+
+/* ===== पाने ===== */
+const tools=()=>{const c=clock();return`<div class="sub"><div class="seg" role="group" aria-label="रंग कशानुसार"><button data-mode="chg" class="${mode==="chg"?"on":""}">कालशी तुलना</button><button data-mode="cap" class="${mode==="cap"?"on":""}">क्षमता वापर</button></div><span class="now"><span>आज सकाळी ६ ते </span>${sl(c.n)}</span><select id="stp" aria-label="किती वेळाने अपडेट">${[15,30,60].map(s=>`<option value="${s}" ${s===step?"selected":""}>${s===60?"१ तास":mr(s)+" मिनिटे"}</option>`).join("")}</select></div>`};
+const chips=(L,on,k)=>`<div class="chips">${L.map(p=>`<button data-${k}="${p}" class="${p===on?"on":""}">${P[p][0]}</button>`).join("")}</div>`;
+const totals=()=>{const c=clock(),A=units(),f=(p,d)=>A.reduce((s,x)=>s+(cum(x,p,d,c.n)||0),0),st=A.filter(x=>downs(x,c.day).some(d=>c.n>d.a&&c.n<=d.z)).length;
+ return`<div class="tot">${["sugar","ethanol","power"].map(p=>{const a=f(p,c.day),b=f(p,c.day-1),g=b?(a/b-1)*100:null;return`<div><small>${P[p][0]}, सर्व कारखाने</small><b>${val(p,a)}</b><small class="${g>=0?"up":"dn"}">${pc(g)} कालच्या याच वेळेपेक्षा</small></div>`}).join("")}<div><small>सध्या बिघाड असलेले</small><b>${mr(st)} कारखाने</b><small>एकूण ${mr(A.length)} पैकी</small></div></div>`};
+const mapPage=(p,L,k)=>{mapP=p;$("v").innerHTML=`<div class="w bar">${chips(L,p,k)}${tools()}</div><div class="w wm"><div id="map"></div></div><div class="w"><div class="key"><span>${mode==="chg"?"घट <i></i> वाढ (±१५%)":"५६% <i></i> १००% क्षमता"}</span><span><u></u>सध्या बिघाड</span><span>मोठा चौकोन = जास्त उत्पादन</span>${p==="total"?`<span>एकूण = गृहीत दराने मूल्य : साखर ₹${mr(RATE.sugar)}/क्विंटल, इथेनॉल ₹${mr(RATE.ethanol)}/लिटर, वीज ₹${mr(RATE.power)}/युनिट</span>`:""}</div><p class="note" id="no" style="margin:0 0 10px"></p>${totals()}</div>`;drawMap()};
+const row=(x)=>`<div class="nm"><b>${esc(x.v)}</b><small>${esc(x.n)}, युनिट ${mr(x.u)}</small></div>`;
+const V={
+ home(){mapPage("total",innerWidth<=900?MAIN:["total",...MAIN.slice(1),...OTH],"go")},
+ sugar(){mapPage("sugar",MAIN,"go")},ethanol(){mapPage("ethanol",MAIN,"go")},power(){mapPage("power",MAIN,"go")},
+ other(){mapPage(oth,OTH,"oth")},products(){mapPage(OTH.includes(oth)||MAIN.includes(oth)?oth:"sugar",[...MAIN.slice(1),...OTH],"oth")},
+ breakdown(){const c=clock(),L=units().flatMap(x=>downs(x,c.day).filter(d=>d.a<c.n).map(d=>({x,d,z:Math.min(d.z,c.n),on:c.n<=d.z}))).sort((a,b)=>b.on-a.on||(b.z-b.d.a)-(a.z-a.d.a)),h=L.reduce((s,o)=>s+(o.z-o.d.a)/4,0);
+  $("v").innerHTML=`<div class="w pg"><h2>आज ${mr(L.length)} बिघाड, एकूण ${mr(h)} तास बंद</h2><p>सकाळी ६ ते ${sl(c.n)}. लाल पट्टी म्हणजे बंद वेळ. ${live?"":"ही यादी नमुना आहे, खऱ्या कारखान्यातील बिघाड नाही."}</p><div class="rows">${L.map(({x,d,z,on})=>`<button class="r" data-u="${x.u}"><span class="n">${mr(x.u)}</span><div class="nm"><b>${esc(x.v)}</b><small>${esc(d.w)}, ${sl(d.a)} ते ${on?"चालू":sl(z)}</small></div><div class="tl"><i style="left:${d.a/.96}%;width:${(z-d.a)/.96}%"></i><u style="width:${100-c.n/.96}%"></u></div><span class="q ${on?"dn":""}">${on?"अजून बंद, ":""}${mr((z-d.a)/4)} तास</span></button>`).join("")||"<p style='padding:20px 0'>आज आतापर्यंत बिघाडाची नोंद नाही.</p>"}</div></div>`},
+ ranking(){const c=clock(),p=rank,L=units().map(x=>({x,v:cum(x,p,c.day,c.n)||0})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v),m=L[0]?.v||1;
+  $("v").innerHTML=`<div class="w pg"><h2>${P[p][0]} : ${L[0]?esc(L[0].x.v)+" आघाडीवर":"माहिती नाही"}</h2><p>आज सकाळी ६ ते ${sl(c.n)} चे उत्पादन${live?"":" (नमुना आकडे)"}.</p><div style="margin-top:14px">${chips([...MAIN,...OTH],p,"rank")}</div><div class="rows">${L.map((o,i)=>`<button class="r" data-u="${o.x.u}"><span class="n">${mr(i+1)}</span>${row(o.x)}<div class="b"><i style="width:${o.v/m*100}%"></i></div><span class="q">${val(p,o.v)}</span></button>`).join("")}</div></div>`},
+ mills(){const A=units();$("v").innerHTML=`<div class="w pg"><h2>${mr(A.length)} कारखाने जोडलेले</h2><p>रचना ${mr(Math.max(SLOTS,A.length))} कारखान्यांसाठी तयार आहे. नवीन कारखाना जोडला की हीट मॅप आपोआप मोठा होतो. आपण जोडलेला कारखाना सध्या फक्त याच मोबाईल किंवा कॉम्प्युटरवर दिसतो.</p><div class="find"><input id="qq" type="search" placeholder="नाव, गाव किंवा जिल्हा शोधा" aria-label="कारखाना शोधा" value="${esc(q)}"><button class="btn" data-add="${A.length+1}">कारखाना जोडा</button><a class="btn l" style="display:inline-flex;align-items:center;text-decoration:none" href="#ranking">क्रमवारी</a></div><div class="rows" id="ml"></div></div>`;
+  const f=()=>{const w=q.trim().toLowerCase(),L=A.filter(x=>!w||(x.n+x.v+x.d+x.u).toLowerCase().includes(w));$("ml").innerHTML=L.map(x=>`<button class="r m" data-u="${x.u}"><span class="n">${mr(x.u)}</span><div class="nm"><b>${esc(x.v)}</b><small>${esc(x.n)}, ${esc(x.d)}</small></div>${[[x.c,"टन/दिवस"],[x.k,"हजार लि."],[x.m,"मेगावॅट"]].map(([v,l])=>`<span>${v?mr(v):"—"}<small>${l}</small></span>`).join("")}</button>`).join("")||"<p style='padding:20px 0'>असा कारखाना सापडला नाही. दुसरे नाव लिहून पहा.</p>"};
+  f();$("qq").oninput=e=>{q=e.target.value;f()}},
+ unit(u){const x=units().find(y=>y.u===u);if(!x)return location.hash="mills";const c=clock(),pp=["sugar","ethanol","power",...OTH].filter(p=>cap(x,p,1)>0),bp=pp[0];
+  const H=[];for(let k=0;k<c.n;k+=4){const e=Math.min(k+4,c.n),a=cum(x,bp,c.day,e),b=k?cum(x,bp,c.day,k):0;H.push([k,a==null?0:Math.max(0,a-(b||0))])}const hm2=Math.max(...H.map(h=>h[1]),1);
+  const W=[6,5,4,3,2,1,0].map(i=>[c.day-i,cum(x,bp,c.day-i,i?96:c.n)||0,!i]),wm=Math.max(...W.map(w=>w[1]),1),B=downs(x,c.day).filter(d=>d.a<c.n),dd=d=>new Date(d*864e5).toLocaleDateString("mr-IN",{timeZone:"UTC",day:"numeric",month:"short"});
+  $("v").innerHTML=`<div class="hd"><div class="w"><button class="btn" id="bk">← मागे</button><h2>${esc(x.n)}, ${esc(x.v)}</h2><p>युनिट ${mr(x.u)}, ${esc(x.d)}${CHECK[x.u]?` (${CHECK[x.u]})`:""}</p><div class="fx">${[[x.c,"टन ऊस गाळप / दिवस"],[x.k,"हजार लिटर इथेनॉल / दिवस"],[x.m,"मेगावॅट वीज क्षमता"]].map(([v,l])=>`<div><b>${v?mr(v):"नोंद नाही"}</b><small>${l}</small></div>`).join("")}</div></div></div>
+  <div class="w two"><section><h3>आजचे उत्पादन, ${sl(c.n)} पर्यंत</h3>${pp.map(p=>{const v=cum(x,p,c.day,c.n),g=chg(x,p,c),us=v==null?0:v/cap(x,p,c.n)*100;return`<div class="pr"><b>${P[p][0]}</b><b>${val(p,v)}</b><div class="b"><i style="width:${Math.min(100,us)}%"></i></div><small>क्षमतेच्या ${mr(Math.round(us))}%</small><small class="${g>=0?"up":"dn"}">${pc(g)} कालपेक्षा</small></div>`}).join("")}${live?"":`<p class="note">हे उत्पादन आकडे नमुना आहेत.</p>`}</section>
+  <section><h3>तासाप्रमाणे ${P[bp][0]} (${P[bp][1]})</h3><div class="ch" role="img" aria-label="तासाप्रमाणे उत्पादन">${H.map(([k,v])=>`<div title="${sl(k)} : ${val(bp,v)}"><i style="height:${v/hm2*100}%"></i></div>`).join("")}</div><div class="ax"><span style="text-align:left">${sl(0)}</span><span style="text-align:right">${sl(c.n)}</span></div>
+  <h3 style="margin-top:28px">मागील ७ दिवस, ${P[bp][0]}</h3><div class="ch">${W.map(([d,v,t])=>`<div>${big(v)}<i class="${t?"z":""}" style="height:${v/wm*78}%"></i></div>`).join("")}</div><div class="ax">${W.map(([d,,t])=>`<span>${t?"आज":dd(d)}</span>`).join("")}</div></section>
+  <section><h3>आजचा ब्रेकडाऊन</h3>${B.length?B.map(d=>`<div class="pr"><b>${esc(d.w)}</b><b class="dn">${mr((Math.min(d.z,c.n)-d.a)/4)} तास</b><small>${sl(d.a)} ते ${c.n<=d.z?"चालू":sl(d.z)}</small></div>`).join("")+(live?"":`<p class="note">ही बिघाड नोंद नमुना आहे.</p>`):`<p class="note">आज आतापर्यंत बिघाडाची नोंद नाही.</p>`}</section>
+  <section><h3>कारखान्याची माहिती</h3>${FACTS[x.u]?`<ul class="facts">${FACTS[x.u].map(([t,l])=>`<li>${t} <a href="${l}" target="_blank" rel="noopener">बातमी</a></li>`).join("")}</ul>`:`<p class="note">इतर माहिती अजून जोडलेली नाही.</p>`}${x.own?`<div class="act"><button class="btn l" data-edit="${x.u}">माहिती बदला</button></div>`:""}</section></div>`;
+  $("bk").onclick=()=>{location.hash=back}}
+};
+const nav=(el,L,cur)=>el.innerHTML=L.map(([k,t])=>`<a href="#${k}" class="${k===cur?"on":""}" ${k===cur?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg><span>${t}${k==="home"?`<b>${mr(units().length)}</b>`:""}</span></a>`).join("");
+let last="";
+const show=()=>{const h=location.hash.slice(1),m=/^unit-(\d+)$/.exec(h),k=m?"unit":V[h]&&h!=="unit"?h:"home",ch=h!==last;last=h;if(!m)back=k;
+ nav($("nd"),NAV,m?"mills":k==="products"?"other":k);nav($("nm"),NM,m||k==="ranking"?"mills":["sugar","ethanol","power","other"].includes(k)?"products":k);
+ V[k](m?+m[1]:0);const on=document.querySelector(".chips .on");if(on)on.parentNode.scrollLeft=on.offsetLeft-60;if(ch)scrollTo(0,0)};
+
+/* ===== कारखाना जोडणे (या उपकरणापुरते) ===== */
+let ed=0;const form=(u)=>{const x=mine.find(y=>y[0]===u);ed=x?u:0;$("dT").textContent=x?"कारखान्याची माहिती बदला":"नवीन कारखाना जोडा";["fN","fV","fD","fC","fK","fM"].forEach((i,j)=>$(i).value=x?x[j+1]||"":"");$("dR").hidden=!x;$("dE").textContent="";$("dlg").showModal()};
+const num=i=>{const s=$(i).value.replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d)).replace(/,/g,"").trim();return s===""?0:+s};
+$("frm").onsubmit=e=>{e.preventDefault();const n=$("fN").value.trim(),v=$("fV").value.trim(),d=$("fD").value.trim(),N=["fC","fK","fM"].map(num);
+ if(!n||!v)return $("dE").textContent="कारखान्याचे नाव व गाव लिहा.";if(N.some(z=>!(z>=0)||z>100000))return $("dE").textContent="क्षमता आकड्यात लिहा.";if(!N.some(z=>z>0))return $("dE").textContent="गाळप, इथेनॉल किंवा वीज यापैकी किमान एक क्षमता लिहा.";
+ const u=ed||Math.max(...units().map(x=>x.u))+1,r=[u,n,v,d,...N];mine=ed?mine.map(y=>y[0]===ed?r:y):[...mine,r];put("mills",mine);$("dlg").close();show()};
+$("dX").onclick=()=>$("dlg").close();$("dR").onclick=()=>{mine=mine.filter(y=>y[0]!==ed);put("mills",mine);$("dlg").close();location.hash="mills";show()};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.u)location.hash="unit-"+d.u;else if(d.add)form(0);else if(d.edit)form(+d.edit);
+ else if(d.go){if(OTH.includes(d.go)){oth=d.go;location.hash="other"}else location.hash=d.go==="total"?"home":d.go}
+ else if(d.oth){oth=d.oth;show()}else if(d.rank){rank=d.rank;show()}else if(d.mode){mode=d.mode;put("mode",mode);show()}});
+document.addEventListener("change",e=>{if(e.target.id==="stp"){step=+e.target.value;put("step",step);seen="";show()}});
+$("logo").onclick=()=>{location.hash="home"};addEventListener("hashchange",show);
+let rz,ow=innerWidth;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if($("map")&&innerWidth!==ow){ow=innerWidth;show()}},150)});
+
+/* ===== खरी माहिती (DATA_URL दिल्यावर) ===== */
+const csv=t=>{const o=[];let r=[],s="",q=0;for(let i=0;i<=t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){s+=c;i++}else q=0}else s+=c??""}else if(c==='"')q=1;else if(c===","){r.push(s);s=""}else if(c==="\n"||c===undefined){r.push(s.replace(/\r$/,""));o.push(r);r=[];s=""}else s+=c}return o};
+const load=async()=>{if(!DATA_URL)return;try{const r=await fetch(DATA_URL+(DATA_URL.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const[H,...L]=csv(await r.text());const K=H.map(s=>s.trim().toLowerCase());if(!K.includes("unit"))throw 0;const m={};
+  L.forEach(a=>{const o={};K.forEach((k,i)=>o[k]=(a[i]??"").trim());const t=/^(\d{1,2}):(\d\d)/.exec(o.time);if(!+o.unit||!/^\d{4}-\d\d-\d\d$/.test(o.date)||!t)return;["cane","sugar","ethanol","power","molasses","bagasse","pressmud"].forEach(p=>{if(o[p]&&!isFinite(o[p]=o[p].replace(/,/g,"")))o[p]=""});
+   let z=t[1]*60+ +t[2]-360;if(z<=0)z+=1440;o.k=Math.ceil(z/15);((m[+o.unit]??={})[o.date]??=[]).push(o)});
+  for(const u in m)for(const d in m[u])m[u][d].sort((a,b)=>a.k-b.k);live=m;$("smp").hidden=true}
+ catch{$("smp").hidden=false;$("smpT").textContent=live?"नवीन माहिती आली नाही. शेवटची मिळालेली माहिती दिसत आहे.":"खरी माहिती मिळाली नाही. सध्या नमुना आकडे दिसत आहेत."}show()};
+let seen=clock().m;setInterval(()=>{const m=clock().m;if(m!==seen){seen=m;if($("dlg").open)return;DATA_URL?load():(document.activeElement?.id==="qq"||show())}},20000);
+show();load();document.fonts?.ready.then(()=>{if($("map"))drawMap()});
+if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script></body></html>
