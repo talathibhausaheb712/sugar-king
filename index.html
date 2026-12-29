@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="mr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>शुगर किंग</title>
+<title>शुगर किंग BB</title>
 <meta name="claude:search" content="Marathi sugar factory production heat map, like a stock market heat map. Each tile is one factory, sized by production and coloured by change from yesterday. Views for sugar, ethanol, power, other products, breakdowns, ranking and factory details. Production figures are sample data.">
-<meta name="description" content="साखर कारखान्यांच्या रोजच्या उत्पादनाचा हीट मॅप">
+<meta name="description" content="शुगर किंग BB — साखर कारखान्यांच्या रोजच्या उत्पादनाचा हीट मॅप">
 <meta name="theme-color" content="#4b1030">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Mukta:wght@400;500;700;800&display=swap">
@@ -35,10 +35,10 @@ nav a:hover{background:var(--cane2)}nav a.on{background:var(--gur);color:var(--i
 nav b{display:inline-block;margin-left:5px;min-width:22px;padding:0 5px;border-radius:11px;background:#fff;color:var(--cane);font-size:13px;line-height:20px;text-align:center}
 nav.m{display:none}
 #smp{background:var(--gur);font-size:14px;font-weight:700;line-height:1.35}#smp .w{padding-block:4px}
-@media(max-width:900px){header .w{min-height:52px;justify-content:space-between}header nav{display:none}.logo{font-size:24px}.logo svg{width:34px;height:34px}
+@media(max-width:900px){header .w{min-height:52px;justify-content:space-between}header nav{display:none}.logo{font-size:24px}.logo svg{width:34px;height:34px}#logoImg{width:34px!important;height:34px!important}
 nav.m{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:fixed;inset:auto 0 0;z-index:6;background:var(--cane);padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px))}nav.m a{padding:4px 2px;font-size:14px}body{padding-bottom:70px}#smp{font-size:13px}}
 </style>
-<header><div class="w"><button class="logo" id="logo" aria-label="शुगर किंग मुख्य पान"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="16" width="26" height="18" rx="2.5" fill="#fff"/><path d="M7 26h26v5.5a2.500 2.500 0 0 1-2.500 2.500h-21A2.500 2.500 0 0 1 7 31.500z" fill="#ead6df"/><path d="M6 16 8 5l7 6 5-8 5 8 7-6 2 11z" fill="#f6b02c"/></svg>शुगर किंग</button><nav id="nd" aria-label="मुख्य विभाग"></nav></div></header>
+<header><div class="w"><button class="logo" id="logo" aria-label="शुगर किंग BB मुख्य पान"><img id="logoImg" src="icon-192.png" alt="BB" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none">शुगर किंग <span style="color:var(--gur)">BB</span></button><nav id="nd" aria-label="मुख्य विभाग"></nav></div></header>
 <div id="smp"><div class="w" id="smpT">उत्पादन व बिघाडाचे सर्व आकडे सध्या नमुना आहेत. कारखान्यांची क्षमता ग्रुपच्या वेबसाईटवरून घेतली आहे.</div></div>
 <style>
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px 8px}
@@ -81,7 +81,7 @@ dialog{border:0;border-radius:12px;padding:22px;width:min(480px,calc(100vw - 24p
 dialog label{display:block;font-weight:700;margin-top:12px}dialog input{width:100%;min-height:46px;border:1px solid #b79fab;border-radius:8px;padding:0 12px;font-size:16px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.act{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}#dE{color:var(--down);font-weight:700;min-height:24px;margin-top:8px}
 footer{border-top:1px solid var(--line);padding-block:16px 24px;font-size:14px;color:var(--soft)}
 </style>
-<footer><div class="w">शुगर किंग हा स्वतंत्र माहिती प्रकल्प आहे ; ही ओंकार ग्रुपची अधिकृत वेबसाईट नाही. युनिट व क्षमता : <a href="https://onkarsugars.com/integrated-units/" target="_blank" rel="noopener">onkarsugars.com</a> (डिसेंबर २०२६ मध्ये पाहिलेली).</div></footer>
+<footer><div class="w">शुगर किंग BB हा स्वतंत्र माहिती प्रकल्प आहे ; ही ओंकार ग्रुपची अधिकृत वेबसाईट नाही. युनिट व क्षमता : <a href="https://onkarsugars.com/integrated-units/" target="_blank" rel="noopener">onkarsugars.com</a> (डिसेंबर २०२६ मध्ये पाहिलेली).</div></footer>
 <nav class="m" id="nm" aria-label="मुख्य विभाग"></nav>
 <dialog id="dlg"><form id="frm"><h3 id="dT">नवीन कारखाना जोडा</h3>
 <label for="fN">कारखान्याचे नाव</label><input id="fN" autocomplete="off" maxlength="60"><label for="fV">गाव</label><input id="fV" autocomplete="off" maxlength="40"><label for="fD">तालुका, जिल्हा</label><input id="fD" autocomplete="off" maxlength="60">
