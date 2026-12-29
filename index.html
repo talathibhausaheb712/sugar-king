@@ -55,7 +55,7 @@ nav.m{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:fixed;in
 .t:hover{filter:brightness(1.18)}.t:focus-visible{outline-offset:-3px}.t b{font-family:"Baloo 2",Mukta,sans-serif}.t span{font-weight:700}.t small{font-size:13px;opacity:.95}
 .t.e{background:#1a2a44;color:#a8b8d0}.t i{position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:var(--gur)}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding-block:8px;font-size:14px;color:var(--soft)}
-.key span{display:flex;align-items:center;gap:6px}.key i{width:96px;height:12px;background:linear-gradient(90deg,#b3202c,#4a5568,#0b7a45)}.key u{width:10px;height:10px;border-radius:50%;background:var(--gur);outline:1px solid #0004}
+.key span{display:flex;align-items:center;gap:6px}.key i{width:96px;height:12px;background:linear-gradient(90deg,#b3202c,#4a5568,#0b7a45)}.key u{width:10px;height:10px;border-radius:50%;background:var(--gur);outline:1px solid #0004}.key em{font-style:normal;font-weight:700}
 .tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin-block:6px 28px}
 .tot div{background:#fff;padding:14px 12px}.tot b{display:block;font:800 clamp(21px,3vw,34px)/1.1 "Baloo 2",Mukta,sans-serif}.tot small{color:var(--soft);font-size:14px}
 .up{color:var(--up)}.dn{color:var(--down)}
@@ -114,7 +114,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#
 const big=n=>{const a=Math.abs(n),r=x=>x.toLocaleString("mr-IN",{maximumFractionDigits:x<10?2:1});return a>=1e7?r(n/1e7)+" कोटी":a>=1e5?r(n/1e5)+" लाख":Math.round(n).toLocaleString("mr-IN")};
 const val=(p,n)=>n==null?"—":p==="total"?"₹"+big(n):big(n)+" "+P[p][1];
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem("sk-"+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem("sk-"+k,JSON.stringify(v))}catch{}};
-let mine=get("mills",[]),step=get("step",15),mode=get("mode","chg"),oth="cane",rank="sugar",live=null,liveErr="",q="",back="home";
+let mine=get("mills",[]),step=get("step",15),mode=get("mode","chg"),sortM=get("sortM","color"),oth="cane",rank="sugar",live=null,liveErr="",q="",back="home";
 const mk=a=>({u:a[0],n:a[1],v:a[2],d:a[3],c:+a[4]||0,k:+a[5]||0,m:+a[6]||0,own:a[7]}),units=()=>U0.concat(mine.map(x=>[...x.slice(0,7),1])).map(mk);
 
 /* ===== वेळ : गाळप दिवस सकाळी ६ ते ६ (भारतीय वेळ), १५ मिनिटांचे ९६ भाग ===== */
@@ -151,9 +151,11 @@ const tree=(L,W,H)=>{const S=L.reduce((s,x)=>s+x.a,0),k=W*H/S,out=[];let r={x:0,
 let mapP="total";
 const drawMap=()=>{const el=$("map");if(!el)return;const p=mapP,c=clock(),W=el.clientWidth,mob=innerWidth<=900,A=units();
  const has=A.filter(x=>cap(x,p,1)>0),L=has.map(x=>({x,v:cum(x,p,c.day,c.n),cp:cap(x,p,96)}));
- /* मोठा चौकोन = जास्त क्षमता; रंग = प्रोडक्शन (क्षमता वापर) */
- const mxC=Math.max(...L.map(o=>o.cp||0),1);L.forEach(o=>o.a=Math.pow(Math.max(o.cp||0,mxC*.08)/mxC,.62));L.sort((a,b)=>b.a-a.a);
- const sm=L.length?L[L.length>>1].a*.5:1;if(p==="total")for(let u=A.length+1;u<=SLOTS;u++)L.push({e:u,a:sm});L.sort((a,b)=>b.a-a.a);
+ /* मोठा चौकोन = जास्त क्षमता; रंग = प्रोडक्शन (क्षमता वापर किंवा कालशी तुलना) */
+ const mxC=Math.max(...L.map(o=>o.cp||0),1);L.forEach(o=>{o.a=Math.pow(Math.max(o.cp||0,mxC*.08)/mxC,.62);const g=chg(o.x,p,c),us=o.v==null?null:o.v/cap(o.x,p,c.n)*100;o.t=mode==="chg"?(g==null?0:g/15):(us==null?0:(us-78)/22)});
+ /* रंगानुसार : हिरवे (चांगले) डावीकडे → लाल (वाईट) उजवीकडे ; आकारानुसार : मोठा चौकोन आधी */
+ if(sortM==="color")L.sort((a,b)=>b.t-a.t||b.a-a.a);else L.sort((a,b)=>b.a-a.a);
+ const sm=L.length?L[L.length>>1].a*.5:1;if(p==="total")for(let u=A.length+1;u<=SLOTS;u++)L.push({e:u,a:sm});if(sortM!=="color")L.sort((a,b)=>b.a-a.a);
  const H=Math.max(innerHeight-el.getBoundingClientRect().top-scrollY-(mob?78:20),mob?340:420,L.length*(mob?5200:8800)/W);el.style.height=H+"px";
  el.innerHTML=tree(L,W,H).map(([o,x,y,w,h])=>{const st=`left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${Math.max(0,w-2).toFixed(1)}px;height:${Math.max(0,h-2).toFixed(1)}px;`;
   if(o.e)return`<button class="t e" data-add="${o.e}" style="${st}" title="नवीन कारखाना जोडा"><small>युनिट ${mr(o.e)}</small><span>+ जोडा</span></button>`;
@@ -166,11 +168,11 @@ const drawMap=()=>{const el=$("map");if(!el)return;const p=mapP,c=clock(),W=el.c
  const no=A.filter(x=>!(cap(x,p,1)>0));$("no").textContent=no.length?`${P[p][0]} क्षमतेची नोंद नसलेली युनिट : ${no.map(x=>x.v).join(", ")}`:""};
 
 /* ===== पाने ===== */
-const tools=()=>{const c=clock();return`<div class="sub"><div class="seg" role="group" aria-label="रंग कशानुसार"><button data-mode="chg" class="${mode==="chg"?"on":""}">कालशी तुलना</button><button data-mode="cap" class="${mode==="cap"?"on":""}">क्षमता वापर</button></div><span class="now"><span>आज सकाळी ६ ते </span>${sl(c.n)}</span><select id="stp" aria-label="किती वेळाने अपडेट">${[15,30,60].map(s=>`<option value="${s}" ${s===step?"selected":""}>${s===60?"१ तास":mr(s)+" मिनिटे"}</option>`).join("")}</select></div>`};
+const tools=()=>{const c=clock();return`<div class="sub"><div class="seg" role="group" aria-label="रंग कशानुसार"><button data-mode="chg" class="${mode==="chg"?"on":""}">कालशी तुलना</button><button data-mode="cap" class="${mode==="cap"?"on":""}">क्षमता वापर</button></div><div class="seg" role="group" aria-label="मांडणी कशानुसार"><button data-sort="color" class="${sortM==="color"?"on":""}">रंगानुसार</button><button data-sort="size" class="${sortM==="size"?"on":""}">आकारानुसार</button></div><span class="now"><span>आज सकाळी ६ ते </span>${sl(c.n)}</span><select id="stp" aria-label="किती वेळाने अपडेट">${[15,30,60].map(s=>`<option value="${s}" ${s===step?"selected":""}>${s===60?"१ तास":mr(s)+" मिनिटे"}</option>`).join("")}</select></div>`};
 const chips=(L,on,k)=>`<div class="chips">${L.map(p=>`<button data-${k}="${p}" class="${p===on?"on":""}">${P[p][0]}</button>`).join("")}</div>`;
 const totals=()=>{const c=clock(),A=units(),f=(p,d)=>A.reduce((s,x)=>s+(cum(x,p,d,c.n)||0),0),st=A.filter(x=>downs(x,c.day).some(d=>c.n>d.a&&c.n<=d.z)).length;
  return`<div class="tot">${["sugar","ethanol","power"].map(p=>{const a=f(p,c.day),b=f(p,c.day-1),g=b?(a/b-1)*100:null;return`<div><small>${P[p][0]}, सर्व कारखाने</small><b>${val(p,a)}</b><small class="${g>=0?"up":"dn"}">${pc(g)} कालच्या याच वेळेपेक्षा</small></div>`}).join("")}<div><small>सध्या बिघाड असलेले</small><b>${mr(st)} कारखाने</b><small>एकूण ${mr(A.length)} पैकी</small></div></div>`};
-const mapPage=(p,L,k)=>{mapP=p;$("v").innerHTML=`<div class="w bar">${chips(L,p,k)}${tools()}</div><div class="w wm"><div id="map"></div></div><div class="w"><div class="key"><span>${mode==="chg"?"घट <i></i> वाढ (±१५%)":"५६% <i></i> १००% क्षमता"}</span><span><u></u>सध्या बिघाड</span><span>मोठा चौकोन = जास्त क्षमता</span>${p==="total"?`<span>एकूण = गृहीत दराने मूल्य : साखर ₹${mr(RATE.sugar)}/क्विंटल, इथेनॉल ₹${mr(RATE.ethanol)}/लिटर, वीज ₹${mr(RATE.power)}/युनिट</span>`:""}</div><p class="note" id="no" style="margin:0 0 10px"></p>${totals()}</div>`;drawMap()};
+const mapPage=(p,L,k)=>{mapP=p;$("v").innerHTML=`<div class="w bar">${chips(L,p,k)}${tools()}</div><div class="w wm"><div id="map"></div></div><div class="w"><div class="key"><span>${mode==="chg"?"<em>गडद लाल</em> मोठी घट ← <i></i> → मोठी वाढ <em>गडद हिरवा</em>":"<em>लाल</em> ५६% ← <i></i> → १००% <em>हिरवा</em> क्षमता वापर"}</span><span><u></u>सध्या बिघाड</span><span>मोठा चौकोन = जास्त क्षमता${sortM==="color"?" · डावीकडे हिरवे, उजवीकडे लाल":""}</span>${p==="total"?`<span>एकूण = गृहीत दराने मूल्य : साखर ₹${mr(RATE.sugar)}/क्विंटल, इथेनॉल ₹${mr(RATE.ethanol)}/लिटर, वीज ₹${mr(RATE.power)}/युनिट</span>`:""}</div><p class="note" id="no" style="margin:0 0 10px"></p>${totals()}</div>`;drawMap()};
 const row=(x)=>`<div class="nm"><b>${esc(x.v)}</b><small>${esc(x.n)}, युनिट ${mr(x.u)}</small></div>`;
 const V={
  home(){mapPage("total",innerWidth<=900?MAIN:["total",...MAIN.slice(1),...OTH],"go")},
@@ -210,7 +212,7 @@ $("dX").onclick=()=>$("dlg").close();$("dR").onclick=()=>{mine=mine.filter(y=>y[
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.u)location.hash="unit-"+d.u;else if(d.add)form(0);else if(d.edit)form(+d.edit);
  else if(d.go){if(OTH.includes(d.go)){oth=d.go;location.hash="other"}else location.hash=d.go==="total"?"home":d.go}
- else if(d.oth){oth=d.oth;show()}else if(d.rank){rank=d.rank;show()}else if(d.mode){mode=d.mode;put("mode",mode);show()}});
+ else if(d.oth){oth=d.oth;show()}else if(d.rank){rank=d.rank;show()}else if(d.mode){mode=d.mode;put("mode",mode);show()}else if(d.sort){sortM=d.sort;put("sortM",sortM);show()}});
 document.addEventListener("change",e=>{if(e.target.id==="stp"){step=+e.target.value;put("step",step);seen="";show()}});
 $("logo").onclick=()=>{location.hash="home"};addEventListener("hashchange",show);
 let rz,ow=innerWidth;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if($("map")&&innerWidth!==ow){ow=innerWidth;show()}},150)});
