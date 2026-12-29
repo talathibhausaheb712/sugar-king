@@ -40,8 +40,8 @@ nav.m{display:none}
 @media(max-width:900px){header .w{min-height:52px;justify-content:space-between}header nav{display:none}.logo{font-size:24px}.logo svg{width:34px;height:34px}#logoImg{width:34px!important;height:34px!important}
 nav.m{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:fixed;inset:auto 0 0;z-index:6;background:var(--grad);padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px))}nav.m a{padding:4px 2px;font-size:14px}body{padding-bottom:70px}#smp{font-size:13px}}
 </style>
-<header><div class="w"><button class="logo" id="logo" aria-label="शुगर किंग BB मुख्य पान"><img id="logoImg" src="icon-192.png" alt="BB" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gur);box-shadow:0 0 8px rgba(255,209,102,.5)">शुगर किंग <span class="bbName">BB</span></button><nav id="nd" aria-label="मुख्य विभाग"></nav></div></header>
-<div id="smp"><div class="w" id="smpT">उत्पादन व बिघाडाचे सर्व आकडे सध्या नमुना आहेत. कारखान्यांची क्षमता ग्रुपच्या वेबसाईटवरून घेतली आहे.</div></div>
+<header><div class="w"><button class="logo" id="logo" aria-label="शुगर किंग BB मुख्य पान"><img id="logoImg" src="icon-192.png" alt="BB" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gur);box-shadow:0 0 8px rgba(255,209,102,.5)">शुगर किंग <span class="bbName">BB</span></button><span id="hT"></span><nav id="nd" aria-label="मुख्य विभाग"></nav></div></header>
+<div id="smp"><div class="w" id="smpT">उत्पादन व बिघाडाचे सर्व आकडे सध्या नमुना आहेत.<span class="lg"> कारखान्यांची क्षमता ग्रुपच्या वेबसाईटवरून घेतली आहे.</span></div></div>
 <style>
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px 8px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
@@ -52,8 +52,8 @@ nav.m{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:fixed;in
 .sub select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 6px;font-size:16px}
 #map{position:relative;background:#0d1a2e;overflow:hidden}
 .t{position:absolute;border:0;border-radius:0;padding:3px 4px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;line-height:1.15;gap:1px}
-.t:hover{filter:brightness(1.18)}.t:focus-visible{outline-offset:-3px}.t b{font-family:"Baloo 2",Mukta,sans-serif}.t span{font-weight:700}.t small{font-size:13px;opacity:.95}
-.t.e{background:#1a2a44;color:#a8b8d0}.t i{position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:var(--gur)}
+.t:hover{filter:brightness(1.18)}.t:focus-visible{outline-offset:-3px}.t b{font-family:"Baloo 2",Mukta,sans-serif;font-size:var(--nf);line-height:1.12;max-width:100%}.t span{font-weight:700;font-size:max(12px,calc(var(--nf)*.85))}.t small{font-size:13px;opacity:.95}
+.t.e{background:#1a2a44;color:#a8b8d0}.t.e span,.t.e small{font-size:13px}.t i{position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:var(--gur)}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding-block:8px;font-size:14px;color:var(--soft)}
 .key span{display:flex;align-items:center;gap:6px}.key i{width:96px;height:12px;background:linear-gradient(90deg,#b3202c,#4a5568,#0b7a45)}.key u{width:10px;height:10px;border-radius:50%;background:var(--gur);outline:1px solid #0004}.key em{font-style:normal;font-weight:700}
 .tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin-block:6px 28px}
@@ -72,8 +72,9 @@ nav.m{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:fixed;in
 .r.m{grid-template-columns:44px minmax(0,1.5fr) repeat(3,minmax(0,.7fr))}.r.m span{font-weight:700}
 @media(max-width:640px){.r{grid-template-columns:24px minmax(0,1fr) 104px;gap:2px 10px}.r .b,.r .tl{grid-column:2/-1;height:12px;order:9}.r.m{grid-template-columns:30px repeat(3,minmax(0,1fr))}.r.m .nm{grid-column:2/-1}.r.m>span:nth-child(3){grid-column:2}}
 .find{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.find input{flex:1 1 220px;min-height:48px;border:1px solid #a8b8d0;border-radius:8px;padding:0 14px;font-size:16px}
-.hd{background:var(--grad);color:#fff;padding-block:18px 24px}.hd h2{font-size:clamp(28px,5vw,46px);margin-top:12px}.hd p{color:#e8d4ee}.hd .btn{background:#fff;color:var(--cane)}
-.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 24px;margin-top:18px}.fx b{display:block;font:800 25px/1.15 "Baloo 2",Mukta,sans-serif}.fx small{font-size:14px;color:#e8d4ee}
+.hd{background:var(--grad);color:#fff;padding-block:12px 14px}.hd .w{display:flex;align-items:center;justify-content:space-between;gap:10px 40px;flex-wrap:wrap}.ht{display:flex;align-items:center;gap:12px}.hd h2{font-size:clamp(21px,3vw,34px)}.hd p{color:#f0e2f4;font-size:14px;line-height:1.3}.hd .btn{background:#fff;color:var(--cane);flex:none;width:44px;padding:0;font-size:22px;line-height:1}
+.fx{display:grid;grid-template-columns:repeat(3,auto);gap:4px 28px}.fx b{display:block;font:800 23px/1.1 "Baloo 2",Mukta,sans-serif}.fx small{display:block;font-size:13px;line-height:1.25;color:#f0e2f4}
+@media(max-width:900px){.hd{padding-block:8px 9px}.hd .w{gap:7px}.fx{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}.fx b{font-size:20px}}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px;padding-block:26px 40px}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line)}.pr b:last-of-type{text-align:right}.pr .b{grid-column:1/-1;height:9px;background:var(--tint)}.pr .b i{display:block;height:100%;background:var(--cane2)}.pr small{color:var(--soft);font-size:14px}.pr small+small{text-align:right}
 .ch{display:flex;align-items:flex-end;gap:3px;height:190px;margin-top:14px;border-bottom:2px solid var(--ink)}.ch div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;font-weight:700}.ch i{display:block;background:var(--cane2)}.ch .z{background:var(--gur)}
@@ -82,6 +83,12 @@ nav.m{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:fixed;in
 dialog{border:0;border-radius:12px;padding:22px;width:min(480px,calc(100vw - 24px));color:var(--ink)}dialog::backdrop{background:#0d1a2eb0}
 dialog label{display:block;font-weight:700;margin-top:12px}dialog input{width:100%;min-height:46px;border:1px solid #a8b8d0;border-radius:8px;padding:0 12px;font-size:16px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.act{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}#dE{color:var(--down);font-weight:700;min-height:24px;margin-top:8px}
 footer{border-top:1px solid var(--line);padding-block:16px 24px;font-size:14px;color:var(--soft)}
+.sh,#hT{display:none}
+@media(max-width:900px){header .w{min-height:46px;padding-inline:12px}#hT{display:block;text-align:right;font-size:13px;line-height:1.2}#hT b{display:block;font-size:14px;white-space:nowrap}
+#smp .w{padding:2px 12px}.bar{gap:6px;padding:6px 12px}.chips{gap:5px}.bar .chips{width:100%}.bar .chips button{flex:1 0 auto;min-height:38px;padding:0 11px}
+.now{display:none}.sub{gap:6px}.seg{flex:1 1 auto}.seg button{flex:1 1 auto;min-height:36px;padding:0 8px;white-space:nowrap}.sub select{flex:0 0 auto;min-height:42px;padding:0 4px;font-size:15px;font-weight:700;color:var(--ink)}
+.key{padding-block:6px;gap:2px 14px}.tot{margin-block:4px 14px}.tot div{padding:8px 12px}.pg{padding-block:12px 20px}.two{gap:22px;padding-block:14px 20px}.pr{padding:8px 0}footer{padding-block:10px 14px}}
+@media(max-width:640px){.lg{display:none}.sh{display:inline}}
 </style>
 <footer><div class="w">शुगर किंग BB हा स्वतंत्र माहिती प्रकल्प आहे ; ही ओंकार ग्रुपची अधिकृत वेबसाईट नाही. युनिट व क्षमता : <a href="https://onkarsugars.com/integrated-units/" target="_blank" rel="noopener">onkarsugars.com</a> (डिसेंबर २०२६ मध्ये पाहिलेली).</div></footer>
 <nav class="m" id="nm" aria-label="मुख्य विभाग"></nav>
@@ -118,8 +125,10 @@ let mine=get("mills",[]),step=get("step",15),mode=get("mode","chg"),sortM=get("s
 const mk=a=>({u:a[0],n:a[1],v:a[2],d:a[3],c:+a[4]||0,k:+a[5]||0,m:+a[6]||0,own:a[7]}),units=()=>U0.concat(mine.map(x=>[...x.slice(0,7),1])).map(mk);
 
 /* ===== वेळ : गाळप दिवस सकाळी ६ ते ६ (भारतीय वेळ), १५ मिनिटांचे ९६ भाग ===== */
-const clock=()=>{const m=Math.floor((Date.now()/6e4+330)/step)*step,s=m-360;let day=Math.floor(s/1440),n=(s-day*1440)/15;if(n<1){day--;n=96}return{day,n,m}};
+/* टप्पे सकाळी ६ पासून मोजतात (२ तास : ८, १०, १२… ; ४ तास : १०, २… ; १२ तास : संध्या. ६, सकाळी ६). ब्रेकडाऊन नेहमी १५ मिनिटांनी */
+const clock=(q=step)=>{const m=Math.floor((Date.now()/6e4-30)/q)*q+360,s=m-360;let day=Math.floor(s/1440),n=(s-day*1440)/15;if(n<1){day--;n=96}return{day,n,m}};
 const hm=m=>{m=((m%1440)+1440)%1440;return String(m/60|0).padStart(2,"0").replace(/\d/g,d=>"०१२३४५६७८९"[d])+":"+String(m%60).padStart(2,"0").replace(/\d/g,d=>"०१२३४५६७८९"[d])},sl=k=>hm(360+k*15);
+const isT=c=>c.day===Math.floor((Date.now()/6e4-30)/1440),dl=c=>isT(c)?"आज":"काल",cw=c=>isT(c)?"कालच्या":"आदल्या दिवसाच्या";
 const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
 
 /* ===== नमुना आकडे : क्षमतेवर आधारित, प्रत्येक वेळेला तेच येतात ===== */
@@ -149,50 +158,63 @@ const tree=(L,W,H)=>{const S=L.reduce((s,x)=>s+x.a,0),k=W*H/S,out=[];let r={x:0,
   const th=sum/s;let o=0;row.forEach((a,j)=>{const l=a/th,it=L[i-row.length+j];out.push(r.w>=r.h?[it,r.x,r.y+o,th,l]:[it,r.x+o,r.y,l,th]);o+=l});
   if(r.w>=r.h){r.x+=th;r.w-=th}else{r.y+=th;r.h-=th}}return out};
 let mapP="total";
-const drawMap=()=>{const el=$("map");if(!el)return;const p=mapP,c=clock(),W=el.clientWidth,mob=innerWidth<=900,A=units();
+/* लांब नाव दोन ओळींत मोडण्याची जागा */
+const brk=s=>s.replace(/(.{7,})(नगर)$/,"$1\u00ad$2");
+const drawMap=()=>{const el=$("map");if(!el)return;const p=mapP,c=clock(),bc=clock(15),W=el.clientWidth,mob=innerWidth<=900,A=units();
  const has=A.filter(x=>cap(x,p,1)>0),L=has.map(x=>({x,v:cum(x,p,c.day,c.n),cp:cap(x,p,96)}));
  /* मोठा चौकोन = जास्त क्षमता; रंग = प्रोडक्शन (क्षमता वापर किंवा कालशी तुलना) */
- const mxC=Math.max(...L.map(o=>o.cp||0),1);L.forEach(o=>{o.a=Math.pow(Math.max(o.cp||0,mxC*.08)/mxC,.62);const g=chg(o.x,p,c),us=o.v==null?null:o.v/cap(o.x,p,c.n)*100;o.t=mode==="chg"?(g==null?0:g/15):(us==null?0:(us-78)/22)});
+ const mxC=Math.max(...L.map(o=>o.cp||0),1);L.forEach(o=>{o.q=Math.max(o.cp||0,mxC*.08)/mxC;o.a=Math.pow(o.q,.62);const g=chg(o.x,p,c),us=o.v==null?null:o.v/cap(o.x,p,c.n)*100;o.t=mode==="chg"?(g==null?0:g/15):(us==null?0:(us-78)/22)});
  /* रंगानुसार : हिरवे (चांगले) डावीकडे → लाल (वाईट) उजवीकडे ; आकारानुसार : मोठा चौकोन आधी */
  if(sortM==="color")L.sort((a,b)=>b.t-a.t||b.a-a.a);else L.sort((a,b)=>b.a-a.a);
  const sm=L.length?L[L.length>>1].a*.5:1;if(p==="total")for(let u=A.length+1;u<=SLOTS;u++)L.push({e:u,a:sm});if(sortM!=="color")L.sort((a,b)=>b.a-a.a);
- const H=Math.max(innerHeight-el.getBoundingClientRect().top-scrollY-(mob?78:20),mob?340:420,L.length*(mob?5200:8800)/W);el.style.height=H+"px";
- el.innerHTML=tree(L,W,H).map(([o,x,y,w,h])=>{const st=`left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${Math.max(0,w-2).toFixed(1)}px;height:${Math.max(0,h-2).toFixed(1)}px;`;
+ let H=Math.max(innerHeight-el.getBoundingClientRect().top-scrollY-(mob?78:20),mob?340:420,L.length*(mob?5200:8800)/W);
+ /* वेगवेगळ्या मांडण्या तपासून, सर्व नावे एकाच व सर्वांत मोठ्या आकारात बसतील ती निवडा */
+ const cx=(drawMap.cx??=document.createElement("canvas").getContext("2d"));cx.font='800 20px "Baloo 2",Mukta,sans-serif';
+ L.forEach(o=>{if(o.e)return;const w=brk(o.x.v).split(/[ \u00ad]/).map(s=>cx.measureText(s).width/20);o.w1=cx.measureText(o.x.v).width/20;o.w2=w.length<2?o.w1:Math.max(...w)+(o.x.v.includes(" ")?0:.3)});
+ const lim=mob?22:30;let bt=null;
+ for(const ex of[.62,.52,.42,.34])for(const hf of[1,1.05,1.1,1.16]){if(bt&&bt.f>=lim)break;
+  L.forEach(o=>{o.a=o.e?0:Math.pow(o.q,ex)});const rl=L.filter(o=>!o.e).map(o=>o.a).sort((a,b)=>a-b),es=rl[rl.length>>1]*.5;L.forEach(o=>{if(o.e)o.a=es});if(sortM!=="color")L.sort((a,b)=>b.a-a.a);
+  const T=tree(L,W,H*hf);let f=lim;for(const[o,,,w,h]of T){if(o.e){if(w<46||h<44)f-=.5;continue}const iw=w-10,ih=h-11;f=Math.min(f,Math.max(Math.min(iw/o.w1,ih/2.15),Math.min(iw/o.w2,ih/3.3)),iw/2.75)}
+  if(!bt||f>bt.f+.4)bt={f,T,H:H*hf}}
+ H=bt.H;el.style.height=H+"px";
+ el.innerHTML=bt.T.map(([o,x,y,w,h])=>{const st=`left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${Math.max(0,w-2).toFixed(1)}px;height:${Math.max(0,h-2).toFixed(1)}px;`;
   if(o.e)return`<button class="t e" data-add="${o.e}" style="${st}" title="नवीन कारखाना जोडा"><small>युनिट ${mr(o.e)}</small><span>+ जोडा</span></button>`;
-  const g=chg(o.x,p,c),us=o.v==null?null:o.v/cap(o.x,p,c.n)*100,n=mode==="chg"?g:us,t=n==null?0:mode==="chg"?n/15:(n-78)/22,wd=Math.max(...o.x.v.split(" ").map(s=>[...new Intl.Segmenter("mr").segment(s)].length)),f=Math.max(11,Math.min(30,(w-10)/(wd*.74),h/3.6)),dn=downs(o.x,c.day).some(d=>c.n>d.a&&c.n<=d.z);
-  return`<button class="t" data-u="${o.x.u}" style="${st}background:${mix(t)}" title="${esc(`${o.x.n}, ${o.x.v} : ${val(p,o.v)}, कालच्या तुलनेत ${pc(g)}`)}">${dn?"<i></i>":""}${h>92&&w>76?`<small>${esc(o.x.n)}</small>`:""}<b style="font-size:${f.toFixed(1)}px">${esc(o.x.v)}</b><span style="font-size:${Math.max(12,Math.min(20,f*.8)).toFixed(1)}px">${mode==="chg"?pc(g):us==null?"—":mr(Math.round(us))+"%"}</span>${h>78&&w>70?`<small>${val(p,o.v)}</small>`:""}</button>`}).join("");
- /* मजकूर बसत नसेल तर आधी आकडा, मग कंपनीचे नाव काढा, मग अक्षरे लहान करा : कारखान्याचे नाव कधीही कापले जात नाही */
- el.querySelectorAll(".t").forEach(e=>{const bad=()=>{const h=[...e.children].filter(c=>c.tagName!=="I").reduce((s,c)=>s+c.offsetHeight+1,6);return h>e.clientHeight||[...e.children].some(c=>c.scrollWidth>e.clientWidth-3||c.offsetWidth>e.clientWidth-3)};
-  const b=e.querySelector("b"),sp=e.querySelector("span");while(bad()&&e.querySelector("small")&&b)[...e.querySelectorAll("small")].pop().remove();
-  let f=b?parseFloat(b.style.fontSize):13;while(bad()&&f>10){f-=1;if(b)b.style.fontSize=f+"px";sp.style.fontSize=Math.max(10,Math.min(20,f*.85))+"px"}});
+  const g=chg(o.x,p,c),us=o.v==null?null:o.v/cap(o.x,p,c.n)*100,n=mode==="chg"?g:us,t=n==null?0:mode==="chg"?n/15:(n-78)/22,dn=downs(o.x,bc.day).some(d=>bc.n>d.a&&bc.n<=d.z);
+  return`<button class="t" data-u="${o.x.u}" style="${st}background:${mix(t)}" title="${esc(`${o.x.n}, ${o.x.v} : ${val(p,o.v)}, ${cw(c)} तुलनेत ${pc(g)}`)}">${dn?"<i></i>":""}${h>92&&w>76?`<small>${esc(o.x.n)}</small>`:""}<b>${esc(brk(o.x.v))}</b><span>${mode==="chg"?pc(g):us==null?"—":mr(Math.round(us))+"%"}</span>${h>78&&w>70?`<small>${val(p,o.v)}</small>`:""}</button>`}).join("");
+ /* सर्व कारखान्यांची नावे एकाच आकारात : सर्वांत लहान चौकोनातही बसेल असा सर्वांत मोठा आकार ; मग जागा असेल तिथेच कंपनीचे नाव व आकडा */
+ const T=[...el.querySelectorAll(".t:not(.e)")].map(e=>({e,b:e.querySelector("b"),s:e.querySelector("span"),m:[...e.querySelectorAll("small")]}));
+ T.forEach(o=>o.m.forEach(s=>s.hidden=true));
+ let f=Math.min(lim,Math.ceil(bt.f*2)/2+1);for(;f>11;f-=.5){el.style.setProperty("--nf",f+"px");if(!T.some(({e,b,s})=>b.scrollWidth>e.clientWidth-6||s.offsetWidth>e.clientWidth-3||b.offsetHeight+s.offsetHeight+5>e.clientHeight))break}
+ T.forEach(o=>o.r=o.e.clientHeight-o.b.offsetHeight-o.s.offsetHeight-8);T.forEach(o=>o.m.forEach(s=>s.hidden=false));
+ T.forEach(o=>{o.k=o.m.map(s=>s.scrollWidth<=o.e.clientWidth-3&&s.offsetWidth<=o.e.clientWidth-3&&s.offsetHeight<22&&(o.r-=s.offsetHeight+1)>=0)});T.forEach(o=>o.m.forEach((s,i)=>{if(!o.k[i])s.remove()}));
  const no=A.filter(x=>!(cap(x,p,1)>0));$("no").textContent=no.length?`${P[p][0]} क्षमतेची नोंद नसलेली युनिट : ${no.map(x=>x.v).join(", ")}`:""};
 
 /* ===== पाने ===== */
-const tools=()=>{const c=clock();return`<div class="sub"><div class="seg" role="group" aria-label="रंग कशानुसार"><button data-mode="chg" class="${mode==="chg"?"on":""}">कालशी तुलना</button><button data-mode="cap" class="${mode==="cap"?"on":""}">क्षमता वापर</button></div><div class="seg" role="group" aria-label="मांडणी कशानुसार"><button data-sort="color" class="${sortM==="color"?"on":""}">रंगानुसार</button><button data-sort="size" class="${sortM==="size"?"on":""}">आकारानुसार</button></div><span class="now"><span>आज सकाळी ६ ते </span>${sl(c.n)}</span><select id="stp" aria-label="किती वेळाने अपडेट">${[15,30,60].map(s=>`<option value="${s}" ${s===step?"selected":""}>${s===60?"१ तास":mr(s)+" मिनिटे"}</option>`).join("")}</select></div>`};
+const tools=()=>{const c=clock();return`<div class="sub"><div class="seg" role="group" aria-label="रंग कशानुसार"><button data-mode="chg" class="${mode==="chg"?"on":""}" aria-label="कालशी तुलना"><span class="lg">कालशी तुलना</span><span class="sh">तुलना</span></button><button data-mode="cap" class="${mode==="cap"?"on":""}" aria-label="क्षमता वापर"><span class="lg">क्षमता वापर</span><span class="sh">क्षमता</span></button></div><div class="seg" role="group" aria-label="मांडणी कशानुसार"><button data-sort="color" class="${sortM==="color"?"on":""}" aria-label="रंगानुसार"><span class="lg">रंगानुसार</span><span class="sh">रंग</span></button><button data-sort="size" class="${sortM==="size"?"on":""}" aria-label="आकारानुसार"><span class="lg">आकारानुसार</span><span class="sh">आकार</span></button></div><span class="now">${dl(c)} सकाळी ६ ते ${sl(c.n)}</span><select id="stp" aria-label="किती वेळाने अपडेट">${[15,30,60,120,240,720].map(s=>`<option value="${s}" ${s===step?"selected":""}>${s>=60?mr(s/60)+" तास":mr(s)+" मिनिटे"}</option>`).join("")}</select></div>`};
 const chips=(L,on,k)=>`<div class="chips">${L.map(p=>`<button data-${k}="${p}" class="${p===on?"on":""}">${P[p][0]}</button>`).join("")}</div>`;
-const totals=()=>{const c=clock(),A=units(),f=(p,d)=>A.reduce((s,x)=>s+(cum(x,p,d,c.n)||0),0),st=A.filter(x=>downs(x,c.day).some(d=>c.n>d.a&&c.n<=d.z)).length;
- return`<div class="tot">${["sugar","ethanol","power"].map(p=>{const a=f(p,c.day),b=f(p,c.day-1),g=b?(a/b-1)*100:null;return`<div><small>${P[p][0]}, सर्व कारखाने</small><b>${val(p,a)}</b><small class="${g>=0?"up":"dn"}">${pc(g)} कालच्या याच वेळेपेक्षा</small></div>`}).join("")}<div><small>सध्या बिघाड असलेले</small><b>${mr(st)} कारखाने</b><small>एकूण ${mr(A.length)} पैकी</small></div></div>`};
+const totals=()=>{const c=clock(),bc=clock(15),A=units(),f=(p,d)=>A.reduce((s,x)=>s+(cum(x,p,d,c.n)||0),0),st=A.filter(x=>downs(x,bc.day).some(d=>bc.n>d.a&&bc.n<=d.z)).length;
+ return`<div class="tot">${["sugar","ethanol","power"].map(p=>{const a=f(p,c.day),b=f(p,c.day-1),g=b?(a/b-1)*100:null;return`<div><small>${P[p][0]}, सर्व कारखाने</small><b>${val(p,a)}</b><small class="${g>=0?"up":"dn"}">${pc(g)} ${cw(c)} याच वेळेपेक्षा</small></div>`}).join("")}<div><small>सध्या बिघाड असलेले</small><b>${mr(st)} कारखाने</b><small>एकूण ${mr(A.length)} पैकी</small></div></div>`};
 const mapPage=(p,L,k)=>{mapP=p;$("v").innerHTML=`<div class="w bar">${chips(L,p,k)}${tools()}</div><div class="w wm"><div id="map"></div></div><div class="w"><div class="key"><span>${mode==="chg"?"<em>गडद लाल</em> मोठी घट ← <i></i> → मोठी वाढ <em>गडद हिरवा</em>":"<em>लाल</em> ५६% ← <i></i> → १००% <em>हिरवा</em> क्षमता वापर"}</span><span><u></u>सध्या बिघाड</span><span>मोठा चौकोन = जास्त क्षमता${sortM==="color"?" · डावीकडे हिरवे, उजवीकडे लाल":""}</span>${p==="total"?`<span>एकूण = गृहीत दराने मूल्य : साखर ₹${mr(RATE.sugar)}/क्विंटल, इथेनॉल ₹${mr(RATE.ethanol)}/लिटर, वीज ₹${mr(RATE.power)}/युनिट</span>`:""}</div><p class="note" id="no" style="margin:0 0 10px"></p>${totals()}</div>`;drawMap()};
 const row=(x)=>`<div class="nm"><b>${esc(x.v)}</b><small>${esc(x.n)}, युनिट ${mr(x.u)}</small></div>`;
 const V={
  home(){mapPage("total",innerWidth<=900?MAIN:["total",...MAIN.slice(1),...OTH],"go")},
  sugar(){mapPage("sugar",MAIN,"go")},ethanol(){mapPage("ethanol",MAIN,"go")},power(){mapPage("power",MAIN,"go")},
  other(){mapPage(oth,OTH,"oth")},products(){mapPage(OTH.includes(oth)||MAIN.includes(oth)?oth:"sugar",[...MAIN.slice(1),...OTH],"oth")},
- breakdown(){const c=clock(),L=units().flatMap(x=>downs(x,c.day).filter(d=>d.a<c.n).map(d=>({x,d,z:Math.min(d.z,c.n),on:c.n<=d.z}))).sort((a,b)=>b.on-a.on||(b.z-b.d.a)-(a.z-a.d.a)),h=L.reduce((s,o)=>s+(o.z-o.d.a)/4,0);
-  $("v").innerHTML=`<div class="w pg"><h2>आज ${mr(L.length)} बिघाड, एकूण ${mr(h)} तास बंद</h2><p>सकाळी ६ ते ${sl(c.n)}. लाल पट्टी म्हणजे बंद वेळ. ${live?"":"ही यादी नमुना आहे, खऱ्या कारखान्यातील बिघाड नाही."}</p><div class="rows">${L.map(({x,d,z,on})=>`<button class="r" data-u="${x.u}"><span class="n">${mr(x.u)}</span><div class="nm"><b>${esc(x.v)}</b><small>${esc(d.w)}, ${sl(d.a)} ते ${on?"चालू":sl(z)}</small></div><div class="tl"><i style="left:${d.a/.96}%;width:${(z-d.a)/.96}%"></i><u style="width:${100-c.n/.96}%"></u></div><span class="q ${on?"dn":""}">${on?"अजून बंद, ":""}${mr((z-d.a)/4)} तास</span></button>`).join("")||"<p style='padding:20px 0'>आज आतापर्यंत बिघाडाची नोंद नाही.</p>"}</div></div>`},
+ breakdown(){const c=clock(15),L=units().flatMap(x=>downs(x,c.day).filter(d=>d.a<c.n).map(d=>({x,d,z:Math.min(d.z,c.n),on:c.n<=d.z}))).sort((a,b)=>b.on-a.on||(b.z-b.d.a)-(a.z-a.d.a)),h=L.reduce((s,o)=>s+(o.z-o.d.a)/4,0);
+  $("v").innerHTML=`<div class="w pg"><h2>${dl(c)} ${mr(L.length)} बिघाड, एकूण ${mr(h)} तास बंद</h2><p>सकाळी ६ ते ${sl(c.n)}. लाल पट्टी म्हणजे बंद वेळ. ${live?"":"ही यादी नमुना आहे, खऱ्या कारखान्यातील बिघाड नाही."}</p><div class="rows">${L.map(({x,d,z,on})=>`<button class="r" data-u="${x.u}"><span class="n">${mr(x.u)}</span><div class="nm"><b>${esc(x.v)}</b><small>${esc(d.w)}, ${sl(d.a)} ते ${on?"चालू":sl(z)}</small></div><div class="tl"><i style="left:${d.a/.96}%;width:${(z-d.a)/.96}%"></i><u style="width:${100-c.n/.96}%"></u></div><span class="q ${on?"dn":""}">${on?"अजून बंद, ":""}${mr((z-d.a)/4)} तास</span></button>`).join("")||"<p style='padding:20px 0'>आज आतापर्यंत बिघाडाची नोंद नाही.</p>"}</div></div>`},
  ranking(){const c=clock(),p=rank,L=units().map(x=>({x,v:cum(x,p,c.day,c.n)||0})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v),m=L[0]?.v||1;
-  $("v").innerHTML=`<div class="w pg"><h2>${P[p][0]} : ${L[0]?esc(L[0].x.v)+" आघाडीवर":"माहिती नाही"}</h2><p>आज सकाळी ६ ते ${sl(c.n)} चे उत्पादन${live?"":" (नमुना आकडे)"}.</p><div style="margin-top:14px">${chips([...MAIN,...OTH],p,"rank")}</div><div class="rows">${L.map((o,i)=>`<button class="r" data-u="${o.x.u}"><span class="n">${mr(i+1)}</span>${row(o.x)}<div class="b"><i style="width:${o.v/m*100}%"></i></div><span class="q">${val(p,o.v)}</span></button>`).join("")}</div></div>`},
+  $("v").innerHTML=`<div class="w pg"><h2>${P[p][0]} : ${L[0]?esc(L[0].x.v)+" आघाडीवर":"माहिती नाही"}</h2><p>${dl(c)} सकाळी ६ ते ${sl(c.n)} चे उत्पादन${live?"":" (नमुना आकडे)"}.</p><div style="margin-top:14px">${chips([...MAIN,...OTH],p,"rank")}</div><div class="rows">${L.map((o,i)=>`<button class="r" data-u="${o.x.u}"><span class="n">${mr(i+1)}</span>${row(o.x)}<div class="b"><i style="width:${o.v/m*100}%"></i></div><span class="q">${val(p,o.v)}</span></button>`).join("")}</div></div>`},
  mills(){const A=units();$("v").innerHTML=`<div class="w pg"><h2>${mr(A.length)} कारखाने जोडलेले</h2><p>रचना ${mr(Math.max(SLOTS,A.length))} कारखान्यांसाठी तयार आहे. नवीन कारखाना जोडला की हीट मॅप आपोआप मोठा होतो. आपण जोडलेला कारखाना सध्या फक्त याच मोबाईल किंवा कॉम्प्युटरवर दिसतो.</p><div class="find"><input id="qq" type="search" placeholder="नाव, गाव किंवा जिल्हा शोधा" aria-label="कारखाना शोधा" value="${esc(q)}"><button class="btn" data-add="${A.length+1}">कारखाना जोडा</button><a class="btn l" style="display:inline-flex;align-items:center;text-decoration:none" href="#ranking">क्रमवारी</a></div><div class="rows" id="ml"></div></div>`;
   const f=()=>{const w=q.trim().toLowerCase(),L=A.filter(x=>!w||(x.n+x.v+x.d+x.u).toLowerCase().includes(w));$("ml").innerHTML=L.map(x=>`<button class="r m" data-u="${x.u}"><span class="n">${mr(x.u)}</span><div class="nm"><b>${esc(x.v)}</b><small>${esc(x.n)}, ${esc(x.d)}</small></div>${[[x.c,"टन/दिवस"],[x.k,"हजार लि."],[x.m,"मेगावॅट"]].map(([v,l])=>`<span>${v?mr(v):"—"}<small>${l}</small></span>`).join("")}</button>`).join("")||"<p style='padding:20px 0'>असा कारखाना सापडला नाही. दुसरे नाव लिहून पहा.</p>"};
   f();$("qq").oninput=e=>{q=e.target.value;f()}},
  unit(u){const x=units().find(y=>y.u===u);if(!x)return location.hash="mills";const c=clock(),pp=["sugar","ethanol","power",...OTH].filter(p=>cap(x,p,1)>0),bp=pp[0];
   const H=[];for(let k=0;k<c.n;k+=4){const e=Math.min(k+4,c.n),a=cum(x,bp,c.day,e),b=k?cum(x,bp,c.day,k):0;H.push([k,a==null?0:Math.max(0,a-(b||0))])}const hm2=Math.max(...H.map(h=>h[1]),1);
-  const W=[6,5,4,3,2,1,0].map(i=>[c.day-i,cum(x,bp,c.day-i,i?96:c.n)||0,!i]),wm=Math.max(...W.map(w=>w[1]),1),B=downs(x,c.day).filter(d=>d.a<c.n),dd=d=>new Date(d*864e5).toLocaleDateString("mr-IN",{timeZone:"UTC",day:"numeric",month:"short"});
-  $("v").innerHTML=`<div class="hd"><div class="w"><button class="btn" id="bk">← मागे</button><h2>${esc(x.n)}, ${esc(x.v)}</h2><p>युनिट ${mr(x.u)}, ${esc(x.d)}${CHECK[x.u]?` (${CHECK[x.u]})`:""}</p><div class="fx">${[[x.c,"टन ऊस गाळप / दिवस"],[x.k,"हजार लिटर इथेनॉल / दिवस"],[x.m,"मेगावॅट वीज क्षमता"]].map(([v,l])=>`<div><b>${v?mr(v):"नोंद नाही"}</b><small>${l}</small></div>`).join("")}</div></div></div>
-  <div class="w two"><section><h3>आजचे उत्पादन, ${sl(c.n)} पर्यंत</h3>${pp.map(p=>{const v=cum(x,p,c.day,c.n),g=chg(x,p,c),us=v==null?0:v/cap(x,p,c.n)*100;return`<div class="pr"><b>${P[p][0]}</b><b>${val(p,v)}</b><div class="b"><i style="width:${Math.min(100,us)}%"></i></div><small>क्षमतेच्या ${mr(Math.round(us))}%</small><small class="${g>=0?"up":"dn"}">${pc(g)} कालपेक्षा</small></div>`}).join("")}${live?"":`<p class="note">हे उत्पादन आकडे नमुना आहेत.</p>`}</section>
+  const W=[6,5,4,3,2,1,0].map(i=>[c.day-i,cum(x,bp,c.day-i,i?96:c.n)||0,!i]),wm=Math.max(...W.map(w=>w[1]),1),bc=clock(15),B=downs(x,bc.day).filter(d=>d.a<bc.n),dd=d=>new Date(d*864e5).toLocaleDateString("mr-IN",{timeZone:"UTC",day:"numeric",month:"short"});
+  $("v").innerHTML=`<div class="hd"><div class="w"><div class="ht"><button class="btn" id="bk" aria-label="मागे">←</button><div><h2>${esc(x.n)}, ${esc(x.v)}</h2><p>युनिट ${mr(x.u)}, ${esc(x.d)}${CHECK[x.u]?` (${CHECK[x.u]})`:""}</p></div></div><div class="fx">${[[x.c,"टन गाळप / दिवस"],[x.k,"हजार लि. इथेनॉल"],[x.m,"मेगावॅट वीज"]].map(([v,l])=>`<div><b>${v?mr(v):"नोंद नाही"}</b><small>${l}</small></div>`).join("")}</div></div></div>
+  <div class="w two"><section><h3>${dl(c)}चे उत्पादन, ${sl(c.n)} पर्यंत</h3>${pp.map(p=>{const v=cum(x,p,c.day,c.n),g=chg(x,p,c),us=v==null?0:v/cap(x,p,c.n)*100;return`<div class="pr"><b>${P[p][0]}</b><b>${val(p,v)}</b><div class="b"><i style="width:${Math.min(100,us)}%"></i></div><small>क्षमतेच्या ${mr(Math.round(us))}%</small><small class="${g>=0?"up":"dn"}">${pc(g)} ${isT(c)?"कालपेक्षा":"आदल्या दिवसापेक्षा"}</small></div>`}).join("")}${live?"":`<p class="note">हे उत्पादन आकडे नमुना आहेत.</p>`}</section>
   <section><h3>तासाप्रमाणे ${P[bp][0]} (${P[bp][1]})</h3><div class="ch" role="img" aria-label="तासाप्रमाणे उत्पादन">${H.map(([k,v])=>`<div title="${sl(k)} : ${val(bp,v)}"><i style="height:${v/hm2*100}%"></i></div>`).join("")}</div><div class="ax"><span style="text-align:left">${sl(0)}</span><span style="text-align:right">${sl(c.n)}</span></div>
-  <h3 style="margin-top:28px">मागील ७ दिवस, ${P[bp][0]}</h3><div class="ch">${W.map(([d,v,t])=>`<div>${big(v)}<i class="${t?"z":""}" style="height:${v/wm*78}%"></i></div>`).join("")}</div><div class="ax">${W.map(([d,,t])=>`<span>${t?"आज":dd(d)}</span>`).join("")}</div></section>
-  <section><h3>आजचा ब्रेकडाऊन</h3>${B.length?B.map(d=>`<div class="pr"><b>${esc(d.w)}</b><b class="dn">${mr((Math.min(d.z,c.n)-d.a)/4)} तास</b><small>${sl(d.a)} ते ${c.n<=d.z?"चालू":sl(d.z)}</small></div>`).join("")+(live?"":`<p class="note">ही बिघाड नोंद नमुना आहे.</p>`):`<p class="note">आज आतापर्यंत बिघाडाची नोंद नाही.</p>`}</section>
+  <h3 style="margin-top:28px">मागील ७ दिवस, ${P[bp][0]}</h3><div class="ch">${W.map(([d,v,t])=>`<div>${big(v)}<i class="${t?"z":""}" style="height:${v/wm*78}%"></i></div>`).join("")}</div><div class="ax">${W.map(([d,,t])=>`<span>${t?dl(c):dd(d)}</span>`).join("")}</div></section>
+  <section><h3>आजचा ब्रेकडाऊन</h3>${B.length?B.map(d=>`<div class="pr"><b>${esc(d.w)}</b><b class="dn">${mr((Math.min(d.z,bc.n)-d.a)/4)} तास</b><small>${sl(d.a)} ते ${bc.n<=d.z?"चालू":sl(d.z)}</small></div>`).join("")+(live?"":`<p class="note">ही बिघाड नोंद नमुना आहे.</p>`):`<p class="note">आज आतापर्यंत बिघाडाची नोंद नाही.</p>`}</section>
   <section><h3>कारखान्याची माहिती</h3>${FACTS[x.u]?`<ul class="facts">${FACTS[x.u].map(([t,l])=>`<li>${t} <a href="${l}" target="_blank" rel="noopener">बातमी</a></li>`).join("")}</ul>`:`<p class="note">इतर माहिती अजून जोडलेली नाही.</p>`}${x.own?`<div class="act"><button class="btn l" data-edit="${x.u}">माहिती बदला</button></div>`:""}</section></div>`;
   $("bk").onclick=()=>{location.hash=back}}
 };
@@ -200,6 +222,7 @@ const nav=(el,L,cur)=>el.innerHTML=L.map(([k,t])=>`<a href="#${k}" class="${k===
 let last="";
 const show=()=>{const h=location.hash.slice(1),m=/^unit-(\d+)$/.exec(h),k=m?"unit":V[h]&&h!=="unit"?h:"home",ch=h!==last;last=h;if(!m)back=k;
  nav($("nd"),NAV,m?"mills":k==="products"?"other":k);nav($("nm"),NM,m||k==="ranking"?"mills":["sugar","ethanol","power","other"].includes(k)?"products":k);
+ {const c=clock(k==="breakdown"?15:step);$("hT").innerHTML=`${dl(c)}<b>${sl(c.n)} पर्यंत</b>`}
  V[k](m?+m[1]:0);const on=document.querySelector(".chips .on");if(on)on.parentNode.scrollLeft=on.offsetLeft-60;if(ch)scrollTo(0,0)};
 
 /* ===== कारखाना जोडणे (या उपकरणापुरते) ===== */
@@ -224,7 +247,7 @@ const load=async()=>{if(!DATA_URL)return;try{const r=await fetch(DATA_URL+(DATA_
    let z=t[1]*60+ +t[2]-360;if(z<=0)z+=1440;o.k=Math.ceil(z/15);((m[+o.unit]??={})[o.date]??=[]).push(o)});
   for(const u in m)for(const d in m[u])m[u][d].sort((a,b)=>a.k-b.k);live=m;$("smp").hidden=true}
  catch{$("smp").hidden=false;$("smpT").textContent=live?"नवीन माहिती आली नाही. शेवटची मिळालेली माहिती दिसत आहे.":"खरी माहिती मिळाली नाही. सध्या नमुना आकडे दिसत आहेत."}show()};
-let seen=clock().m;setInterval(()=>{const m=clock().m;if(m!==seen){seen=m;if($("dlg").open)return;DATA_URL?load():(document.activeElement?.id==="qq"||show())}},20000);
+let seen=clock(15).m;setInterval(()=>{const m=clock(15).m;if(m!==seen){seen=m;if($("dlg").open)return;DATA_URL?load():(document.activeElement?.id==="qq"||show())}},20000);
 show();load();document.fonts?.ready.then(()=>{if($("map"))drawMap()});
 if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
